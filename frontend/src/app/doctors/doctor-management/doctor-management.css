@@ -1,0 +1,171 @@
+
+.doctor-page {
+  padding: 25px;
+  color: #263445;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.page-header h2 {
+  margin: 0;
+  font-size: 26px;
+  color: #172b4d;
+}
+
+.page-header p {
+  color: #78869a;
+  margin-top: 7px;
+}
+
+.total-card {
+  background: #ffffff;
+  padding: 15px 25px;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+  text-align: center;
+}
+
+.total-card span {
+  color: #78869a;
+  font-size: 13px;
+}
+
+.total-card h2 {
+  color: #2563eb;
+  margin-top: 5px;
+}
+
+.form-card,
+.table-card {
+  background: #ffffff;
+  padding: 25px;
+  border-radius: 12px;
+  margin-bottom: 25px;
+  box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+}
+
+.form-card h3,
+.table-card h3 {
+  margin-top: 0;
+  margin-bottom: 22px;
+  color: #172b4d;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  margin-bottom: 7px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.form-group input {
+  padding: 12px;
+  border: 1px solid #dce3ec;
+  border-radius: 7px;
+  outline: none;
+  font-size: 14px;
+}
+
+.form-group input:focus {
+  border-color: #2563eb;
+}
+
+.form-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+button {
+  border: none;
+  padding: 10px 17px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.save-btn {
+  background: #2563eb;
+  color: white;
+}
+
+.reset-btn {
+  background: #e8edf4;
+  color: #263445;
+}
+
+.message {
+  margin-top: 15px;
+  color: #15803d;
+  font-weight: 600;
+}
+
+.table-responsive {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 800px;
+}
+
+th,
+td {
+  padding: 14px 12px;
+  border-bottom: 1px solid #edf0f4;
+  text-align: left;
+  font-size: 13px;
+}
+
+th {
+  background: #f5f7fb;
+  color: #526176;
+}
+
+.edit-btn {
+  background: #e0ecff;
+  color: #1d4ed8;
+  margin-right: 6px;
+}
+
+.delete-btn {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.empty-message {
+  text-align: center;
+  padding: 25px;
+  color: #8994a5;
+}
+
+@media (max-width: 700px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .page-header {
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .doctor-page {
+    padding: 12px;
+  }
+}

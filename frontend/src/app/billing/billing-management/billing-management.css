@@ -1,0 +1,224 @@
+
+.billing-container {
+  padding: 25px;
+}
+
+.page-heading {
+  margin-bottom: 25px;
+}
+
+.page-heading h2 {
+  color: #1e293b;
+  margin-bottom: 6px;
+}
+
+.page-heading p {
+  color: #64748b;
+}
+
+.billing-card {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  margin-bottom: 25px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+}
+
+.billing-card h3 {
+  color: #1e293b;
+  margin-bottom: 22px;
+}
+
+/* Form */
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  font-weight: 600;
+  color: #334155;
+  margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group select {
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  font-size: 14px;
+  outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: #2563eb;
+}
+
+.form-group input[readonly] {
+  background: #f1f5f9;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.full-width {
+  grid-column: span 2;
+}
+
+/* Buttons */
+
+.form-actions {
+  margin-top: 20px;
+}
+
+button {
+  border: none;
+  padding: 10px 18px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.2s ease;
+}
+
+.save-btn {
+  background: #2563eb;
+  color: white;
+}
+
+.save-btn:hover {
+  background: #1d4ed8;
+}
+
+.delete-btn {
+  background: #dc2626;
+  color: white;
+}
+
+.delete-btn:hover {
+  background: #b91c1c;
+}
+
+/* Table */
+
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 950px;
+}
+
+th,
+td {
+  padding: 13px;
+  text-align: left;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 14px;
+}
+
+th {
+  background: #f1f5f9;
+  color: #334155;
+}
+
+/* Payment Status */
+
+.paid-status {
+  background: #dcfce7;
+  color: #166534;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.pending-status {
+  background: #fef3c7;
+  color: #92400e;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.empty-message {
+  text-align: center;
+  color: #64748b;
+  padding: 25px;
+}
+
+/* Messages */
+
+.billing-container .billing-card .message {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px;
+  margin-top: 20px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.billing-container .billing-card .success-message {
+  color: #166534;
+  background: #dcfce7;
+  border: 1px solid #86efac;
+}
+
+.billing-container .billing-card .error-message {
+  color: #991b1b;
+  background: #fee2e2;
+  border: 1px solid #fca5a5;
+}
+
+/* Responsive Design */
+
+@media (max-width: 650px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .full-width {
+    grid-column: span 1;
+  }
+
+  .billing-container {
+    padding: 12px;
+  }
+
+  .billing-card {
+    padding: 16px;
+  }
+}
+
+.edit-btn {
+  background: #0d9488;
+  color: white;
+  margin-right: 6px;
+}
+
+.edit-btn:hover {
+  background: #0f766e;
+}
+
+.cancel-btn {
+  background: #64748b;
+  color: white;
+  margin-left: 10px;
+}
+
+.cancel-btn:hover {
+  background: #475569;
+}
+

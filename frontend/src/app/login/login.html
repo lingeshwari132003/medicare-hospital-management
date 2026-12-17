@@ -1,0 +1,55 @@
+
+<div class="login-page">
+
+  <div class="login-card">
+
+    <div class="login-header">
+      <div class="hospital-icon">🏥</div>
+      <h1>MediCare</h1>
+      <p>Hospital Management System</p>
+    </div>
+
+    <div class="login-heading">
+      <h2>Welcome Back!</h2>
+      <p>Please login to continue</p>
+    </div>
+
+    <form (ngSubmit)="login()">
+
+      <div class="form-group">
+        <label>Username</label>
+        <input
+          type="text"
+          name="username"
+          [(ngModel)]="username"
+          placeholder="Enter your username"
+          required>
+      </div>
+
+      <div class="form-group">
+        <label>Password</label>
+        <input
+          type="password"
+          name="password"
+          [(ngModel)]="password"
+          placeholder="Enter your password"
+          required>
+      </div>
+
+      <p class="message" *ngIf="message">
+        {{ message }}
+      </p>
+
+      <button type="submit" [disabled]="isLoading">
+        {{ isLoading ? 'Logging in...' : 'Login' }}
+      </button>
+
+    </form>
+
+    <div class="login-footer">
+      <p>© 2026 MediCare Hospital Management</p>
+    </div>
+
+  </div>
+
+</div>

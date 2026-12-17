@@ -1,0 +1,136 @@
+
+<div class="doctor-page">
+
+  <div class="page-header">
+    <div>
+      <h2>Doctor Management</h2>
+      <p>Register and manage hospital doctors</p>
+    </div>
+    <div class="total-card">
+      <span>Total Doctors</span>
+      <h2>{{ doctors.length }}</h2>
+    </div>
+  </div>
+
+  <div class="form-card">
+    <h3>{{ editingDoctorId ? 'Update Doctor' : 'Register New Doctor' }}</h3>
+
+    <form (ngSubmit)="saveDoctor()">
+
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label>First Name</label>
+          <input type="text" name="firstName"
+            [(ngModel)]="doctor.firstName" required>
+        </div>
+
+        <div class="form-group">
+          <label>Last Name</label>
+          <input type="text" name="lastName"
+            [(ngModel)]="doctor.lastName" required>
+        </div>
+
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" name="email"
+            [(ngModel)]="doctor.email" required>
+        </div>
+
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="text" name="phoneNumber"
+            [(ngModel)]="doctor.phoneNumber">
+        </div>
+
+        <div class="form-group">
+          <label>Specialization</label>
+          <input type="text" name="specialization"
+            [(ngModel)]="doctor.specialization"
+            placeholder="e.g. Cardiologist">
+        </div>
+
+        <div class="form-group">
+          <label>Qualification</label>
+          <input type="text" name="qualification"
+            [(ngModel)]="doctor.qualification"
+            placeholder="e.g. MBBS, MD">
+        </div>
+
+        <div class="form-group">
+          <label>Experience (Years)</label>
+          <input type="number" name="experienceYears"
+            [(ngModel)]="doctor.experienceYears" min="0">
+        </div>
+
+        <div class="form-group">
+          <label>Consultation Fee (₹)</label>
+          <input type="number" name="consultationFee"
+            [(ngModel)]="doctor.consultationFee" min="0">
+        </div>
+
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="save-btn">
+          {{ editingDoctorId ? 'Update Doctor' : 'Register Doctor' }}
+        </button>
+
+        <button type="button" class="reset-btn"
+          (click)="resetForm()">
+          Clear
+        </button>
+      </div>
+
+    </form>
+
+    <p class="message" *ngIf="message">{{ message }}</p>
+  </div>
+
+  <div class="table-card">
+    <h3>Doctor List</h3>
+
+    <div class="table-responsive">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Specialization</th>
+            <th>Qualification</th>
+            <th>Experience</th>
+            <th>Fee (₹)</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let d of doctors">
+            <td>{{ d.doctorId }}</td>
+            <td>{{ d.firstName }} {{ d.lastName }}</td>
+            <td>{{ d.email }}</td>
+            <td>{{ d.specialization }}</td>
+            <td>{{ d.qualification }}</td>
+            <td>{{ d.experienceYears }} years</td>
+            <td>{{ d.consultationFee }}</td>
+            <td>
+              <button class="edit-btn"
+                (click)="editDoctor(d)">Edit</button>
+
+              <button class="delete-btn"
+                (click)="deleteDoctor(d.doctorId!)">Delete</button>
+            </td>
+          </tr>
+
+          <tr *ngIf="doctors.length === 0">
+            <td colspan="8" class="empty-message">
+              No doctors registered yet.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>

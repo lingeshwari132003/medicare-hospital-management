@@ -1,0 +1,187 @@
+
+.patient-page {
+  padding: 10px;
+  color: #102a43;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.page-header h1 {
+  font-size: 27px;
+  margin-bottom: 8px;
+}
+
+.page-header p {
+  color: #829ab1;
+}
+
+.total-patients {
+  background: #e0f2fe;
+  color: #0369a1;
+  padding: 12px 18px;
+  border-radius: 8px;
+  font-weight: bold;
+}
+
+.form-card,
+.table-card {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  margin-bottom: 25px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+}
+
+.form-card h2,
+.table-card h2 {
+  font-size: 20px;
+  margin-bottom: 25px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  font-weight: bold;
+  font-size: 14px;
+  color: #486581;
+}
+
+.form-group input,
+.form-group select {
+  padding: 12px;
+  border: 1px solid #d9e2ec;
+  border-radius: 7px;
+  outline: none;
+  font-size: 14px;
+  background: white;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: #168aad;
+}
+
+.form-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.form-actions button {
+  border: none;
+  padding: 12px 22px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.save-btn {
+  background: #168aad;
+  color: white;
+}
+
+.save-btn:hover {
+  background: #116b87;
+}
+
+.save-btn:disabled {
+  background: #9fb3c8;
+  cursor: not-allowed;
+}
+
+.cancel-btn {
+  background: #e9eef5;
+  color: #334e68;
+}
+
+.message {
+  margin-top: 15px;
+  color: #168aad;
+  font-weight: bold;
+}
+
+/* Patient table */
+.table-container {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 650px;
+}
+
+th,
+td {
+  padding: 15px;
+  text-align: left;
+  border-bottom: 1px solid #e9eef5;
+  font-size: 14px;
+}
+
+th {
+  background: #f4f7fb;
+  color: #486581;
+}
+
+td {
+  color: #334e68;
+}
+
+.edit-btn,
+.delete-btn {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-right: 5px;
+}
+
+.edit-btn {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.delete-btn {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.empty-message {
+  text-align: center;
+  padding: 25px;
+  color: #829ab1;
+}
+
+/* Responsive design */
+@media (max-width: 700px) {
+  .page-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-card,
+  .table-card {
+    padding: 16px;
+  }
+}

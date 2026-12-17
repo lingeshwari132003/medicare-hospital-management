@@ -1,0 +1,193 @@
+
+<div class="laboratory-container">
+
+  <div class="page-heading">
+    <h2>Laboratory Management</h2>
+    <p>Manage patient laboratory tests and results</p>
+  </div>
+
+  <!-- Laboratory Test Form -->
+  <div class="laboratory-card">
+
+    <h3>{{ isEditMode ? 'Update Laboratory Test' : 'Add New Laboratory Test' }}</h3>
+
+    <form (ngSubmit)="saveTest()">
+
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label>Test Name</label>
+          <input
+            type="text"
+            name="testName"
+            [(ngModel)]="test.testName"
+            placeholder="Enter test name"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label>Test Type</label>
+          <select
+            name="testType"
+            [(ngModel)]="test.testType"
+            required>
+
+            <option value="">Select Test Type</option>
+            <option value="Blood Test">Blood Test</option>
+            <option value="Urine Test">Urine Test</option>
+            <option value="X-Ray">X-Ray</option>
+            <option value="MRI Scan">MRI Scan</option>
+            <option value="CT Scan">CT Scan</option>
+            <option value="ECG">ECG</option>
+            <option value="Other">Other</option>
+
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Patient Name</label>
+          <input
+            type="text"
+            name="patientName"
+            [(ngModel)]="test.patientName"
+            placeholder="Enter patient name"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label>Test Date</label>
+          <input
+            type="date"
+            name="testDate"
+            [(ngModel)]="test.testDate"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label>Test Result</label>
+          <input
+            type="text"
+            name="testResult"
+            [(ngModel)]="test.testResult"
+            placeholder="Enter test result">
+        </div>
+
+        <div class="form-group">
+          <label>Status</label>
+          <select
+            name="status"
+            [(ngModel)]="test.status">
+
+            <option value="Pending">Pending</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Completed">Completed</option>
+
+          </select>
+        </div>
+
+      </div>
+
+      <div class="form-actions">
+
+        <button type="submit" class="primary-btn">
+          {{ isEditMode ? 'Update Test' : 'Add Test' }}
+        </button>
+
+        <button
+          *ngIf="isEditMode"
+          type="button"
+          class="cancel-btn"
+          (click)="cancelEdit()">
+          Cancel
+        </button>
+
+      </div>
+
+    </form>
+
+    <div
+      *ngIf="message"
+      class="message"
+      [ngClass]="messageType">
+
+      {{ message }}
+
+    </div>
+
+  </div>
+
+  <!-- Laboratory Test Records -->
+  <div class="laboratory-card">
+
+    <h3>Laboratory Test Records</h3>
+
+    <div class="table-wrapper">
+
+      <table>
+
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Test Name</th>
+            <th>Test Type</th>
+            <th>Patient Name</th>
+            <th>Test Date</th>
+            <th>Result</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let item of tests">
+
+            <td>{{ item.testId }}</td>
+            <td>{{ item.testName }}</td>
+            <td>{{ item.testType }}</td>
+            <td>{{ item.patientName }}</td>
+            <td>{{ item.testDate }}</td>
+            <td>{{ item.testResult || 'Not available' }}</td>
+
+            <td>
+              <span class="status-badge"
+                    [ngClass]="item.status.toLowerCase().replace(' ', '-')">
+                {{ item.status }}
+              </span>
+            </td>
+
+            <td class="action-buttons">
+
+              <button
+                class="edit-btn"
+                type="button"
+                (click)="editTest(item)">
+                Edit
+              </button>
+
+              <button
+                class="delete-btn"
+                type="button"
+                (click)="deleteTest(item.testId!)">
+                Delete
+              </button>
+
+            </td>
+
+          </tr>
+
+          <tr *ngIf="tests.length === 0">
+            <td colspan="8" class="empty-message">
+              No laboratory tests available.
+            </td>
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+</div>

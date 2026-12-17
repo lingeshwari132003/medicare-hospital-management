@@ -1,0 +1,189 @@
+
+<div class="medical-record-container">
+
+  <div class="page-heading">
+    <h2>Medical Records Management</h2>
+    <p>Maintain and manage patient medical history</p>
+  </div>
+
+  <!-- Success and Error Message -->
+  <div
+    *ngIf="message"
+    class="message"
+    [ngClass]="messageType">
+    {{ message }}
+  </div>
+
+  <!-- Medical Record Form -->
+  <div class="record-card">
+
+    <h3>{{ isEditing ? 'Update Medical Record' : 'Add Medical Record' }}</h3>
+
+    <form #recordForm="ngForm"
+          (ngSubmit)="isEditing ? updateRecord() : addRecord()">
+
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label>Patient Name</label>
+          <input
+            type="text"
+            name="patientName"
+            [(ngModel)]="record.patientName"
+            placeholder="Enter patient name"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label>Doctor Name</label>
+          <input
+            type="text"
+            name="doctorName"
+            [(ngModel)]="record.doctorName"
+            placeholder="Enter doctor name"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label>Diagnosis</label>
+          <input
+            type="text"
+            name="diagnosis"
+            [(ngModel)]="record.diagnosis"
+            placeholder="Enter diagnosis"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label>Treatment</label>
+          <input
+            type="text"
+            name="treatment"
+            [(ngModel)]="record.treatment"
+            placeholder="Enter treatment"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label>Prescription</label>
+          <input
+            type="text"
+            name="prescription"
+            [(ngModel)]="record.prescription"
+            placeholder="Enter prescription">
+        </div>
+
+        <div class="form-group">
+          <label>Record Date</label>
+          <input
+            type="date"
+            name="recordDate"
+            [(ngModel)]="record.recordDate"
+            required>
+        </div>
+
+        <div class="form-group full-width">
+          <label>Additional Notes</label>
+          <textarea
+            name="notes"
+            [(ngModel)]="record.notes"
+            placeholder="Enter additional notes"
+            rows="3">
+          </textarea>
+        </div>
+
+      </div>
+
+      <div class="form-buttons">
+
+        <button
+          type="submit"
+          [disabled]="recordForm.invalid">
+          {{ isEditing ? 'Update Record' : 'Add Record' }}
+        </button>
+
+        <button
+          type="button"
+          class="cancel-btn"
+          *ngIf="isEditing"
+          (click)="resetForm()">
+          Cancel
+        </button>
+
+      </div>
+
+    </form>
+
+  </div>
+
+  <!-- Medical Records Table -->
+  <div class="record-card">
+
+    <h3>Medical Records List</h3>
+
+    <div class="table-wrapper">
+
+      <table>
+
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Patient</th>
+            <th>Doctor</th>
+            <th>Diagnosis</th>
+            <th>Treatment</th>
+            <th>Prescription</th>
+            <th>Date</th>
+            <th>Notes</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let item of records">
+
+            <td>{{ item.recordId }}</td>
+            <td>{{ item.patientName }}</td>
+            <td>{{ item.doctorName }}</td>
+            <td>{{ item.diagnosis }}</td>
+            <td>{{ item.treatment }}</td>
+            <td>{{ item.prescription }}</td>
+            <td>{{ item.recordDate }}</td>
+            <td>{{ item.notes }}</td>
+
+            <td class="action-buttons">
+
+              <button
+                type="button"
+                class="edit-btn"
+                (click)="editRecord(item)">
+                Edit
+              </button>
+
+              <button
+                type="button"
+                class="delete-btn"
+                (click)="deleteRecord(item.recordId)">
+                Delete
+              </button>
+
+            </td>
+
+          </tr>
+
+          <tr *ngIf="records.length === 0">
+            <td colspan="9" class="no-data">
+              No medical records available.
+            </td>
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+</div>

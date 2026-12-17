@@ -1,0 +1,229 @@
+.appointment-container {
+  padding: 25px;
+}
+
+.page-heading {
+  margin-bottom: 25px;
+}
+
+.page-heading h2 {
+  color: #1e293b;
+  margin-bottom: 6px;
+}
+
+.page-heading p {
+  color: #64748b;
+}
+
+.appointment-card {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  margin-bottom: 25px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+}
+
+.appointment-card h3 {
+  color: #1e293b;
+  margin-bottom: 22px;
+}
+
+/* Form */
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  font-weight: 600;
+  color: #334155;
+  margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  font-size: 14px;
+  outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: #2563eb;
+}
+
+.full-width {
+  grid-column: span 2;
+}
+
+.form-group textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+/* Form buttons */
+
+.form-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.form-actions button {
+  margin: 0;
+}
+
+button {
+  border: none;
+  padding: 10px 18px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.2s ease;
+}
+
+.save-btn {
+  background: #2563eb;
+  color: white;
+}
+
+.save-btn:hover {
+  background: #1d4ed8;
+}
+
+.cancel-btn {
+  background: #64748b;
+  color: white;
+}
+
+.cancel-btn:hover {
+  background: #475569;
+}
+
+/* Table */
+
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 850px;
+}
+
+th,
+td {
+  padding: 13px;
+  text-align: left;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 14px;
+}
+
+th {
+  background: #f1f5f9;
+  color: #334155;
+}
+
+/* Edit and Delete buttons */
+
+.action-buttons {
+  white-space: nowrap;
+  min-width: 155px;
+}
+
+.action-buttons button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 8px 0 0;
+  padding: 8px 14px;
+  min-width: 62px;
+}
+
+.action-buttons .edit-btn {
+  background: #2563eb;
+  color: white;
+}
+
+.action-buttons .edit-btn:hover {
+  background: #1d4ed8;
+}
+
+.action-buttons .delete-btn {
+  background: #dc2626;
+  color: white;
+}
+
+.action-buttons .delete-btn:hover {
+  background: #b91c1c;
+}
+
+.action-buttons button:last-child {
+  margin-right: 0;
+}
+
+.empty-message {
+  text-align: center;
+  color: #64748b;
+  padding: 25px;
+}
+
+/* Success and error messages */
+
+.appointment-container .appointment-card .message {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 14px;
+  margin-top: 20px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  opacity: 1;
+}
+
+.appointment-container .appointment-card .success-message {
+  color: #166534 !important;
+  background-color: #dcfce7 !important;
+  border: 1px solid #86efac;
+}
+
+.appointment-container .appointment-card .error-message {
+  color: #991b1b !important;
+  background-color: #fee2e2 !important;
+  border: 1px solid #fca5a5;
+}
+
+/* Responsive design */
+
+@media (max-width: 650px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .full-width {
+    grid-column: span 1;
+  }
+
+  .appointment-container {
+    padding: 12px;
+  }
+
+  .appointment-card {
+    padding: 16px;
+  }
+}

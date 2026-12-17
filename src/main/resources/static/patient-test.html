@@ -1,0 +1,303 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Patient Management System</title>
+</head>
+<body>
+
+    <h2>Patient Registration</h2>
+
+    <form id="patientForm">
+
+        <input type="text" id="firstName" placeholder="First Name" required><br><br>
+
+        <input type="text" id="lastName" placeholder="Last Name" required><br><br>
+
+        <input type="email" id="email" placeholder="Email" required><br><br>
+
+        <input type="text" id="phoneNumber" placeholder="Phone Number"><br><br>
+
+        <input type="date" id="dateOfBirth"><br><br>
+
+        <input type="text" id="gender" placeholder="Gender"><br><br>
+
+        <input type="text" id="address" placeholder="Address"><br><br>
+
+        <input type="text" id="bloodGroup" placeholder="Blood Group"><br><br>
+
+        <button type="submit" id="submitButton">Add Patient</button>
+
+        <button type="button" onclick="resetForm()">Cancel Edit</button>
+
+    </form>
+
+    <h3 id="message"></h3>
+
+    <hr>
+
+    <h2>Registered Patients</h2>
+
+    <button onclick="loadPatients()">View Patients</button>
+
+    <br><br>
+
+    <table border="1" cellpadding="10">
+
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Blood Group</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody id="patientTable"></tbody>
+
+    </table>
+
+
+    <script>
+
+        let editingPatientId = null;
+
+
+        // ADD OR UPDATE PATIENT
+
+        document.getElementById("patientForm")
+            .addEventListener("submit", async function(event) {
+
+            event.preventDefault();
+
+            const patient = {
+
+                firstName: document.getElementById("firstName").value,
+                lastName: document.getElementById("lastName").value,
+                email: document.getElementById("email").value,
+                phoneNumber: document.getElementById("phoneNumber").value,
+                dateOfBirth: document.getElementById("dateOfBirth").value || null,
+                gender: document.getElementById("gender").value,
+                address: document.getElementById("address").value,
+                bloodGroup: document.getElementById("bloodGroup").value
+
+            };
+
+
+            const url = editingPatientId
+                ? `/api/patients/${editingPatientId}`
+                : "/api/patients";
+
+            const method = editingPatientId ? "PUT" : "POST";
+
+
+            try {
+
+                const response = await fetch(url, {
+
+                    method: method,
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify(patient)
+
+                });
+
+
+                if (!response.ok) {
+                    throw new Error("HTTP error: " + response.status);
+                }
+
+                const result = await response.json();
+
+
+                if (method === "PUT") {
+
+                    document.getElementById("message").innerText =
+                        "Patient updated successfully!";
+
+                } else {
+
+                    document.getElementById("message").innerText =
+                        "Patient added successfully! ID: " + result.patientId;
+
+                }
+
+
+                resetForm();
+
+                loadPatients();
+
+            } catch (error) {
+
+                document.getElementById("message").innerText =
+                    "Error: " + error.message;
+
+            }
+
+        });
+
+
+
+        // VIEW ALL PATIENTS
+
+        async function loadPatients() {
+
+            try {
+
+                const response = await fetch("/api/patients");
+
+                if (!response.ok) {
+                    throw new Error("Unable to load patients");
+                }
+
+                const patients = await response.json();
+
+                const table = document.getElementById("patientTable");
+
+                table.innerHTML = "";
+
+
+                patients.forEach(patient => {
+
+                    table.innerHTML += `
+
+                        <tr>
+
+                            <td>${patient.patientId}</td>
+
+                            <td>${patient.firstName} ${patient.lastName}</td>
+
+                            <td>${patient.email}</td>
+
+                            <td>${patient.phoneNumber || ""}</td>
+
+                            <td>${patient.bloodGroup || ""}</td>
+
+                            <td>
+
+                                <button onclick="editPatient(${patient.patientId})">
+                                    Edit
+                                </button>
+
+                                <button onclick="deletePatient(${patient.patientId})">
+                                    Delete
+                                </button>
+
+                            </td>
+
+                        </tr>
+
+                    `;
+
+                });
+
+            } catch (error) {
+
+                alert(error.message);
+
+            }
+
+        }
+
+
+
+        // EDIT PATIENT
+
+        async function editPatient(id) {
+
+            try {
+
+                const response = await fetch(`/api/patients/${id}`);
+
+                if (!response.ok) {
+                    throw new Error("Patient not found");
+                }
+
+                const patient = await response.json();
+
+                editingPatientId = id;
+
+
+                document.getElementById("firstName").value = patient.firstName;
+                document.getElementById("lastName").value = patient.lastName;
+                document.getElementById("email").value = patient.email;
+                document.getElementById("phoneNumber").value = patient.phoneNumber || "";
+                document.getElementById("dateOfBirth").value = patient.dateOfBirth || "";
+                document.getElementById("gender").value = patient.gender || "";
+                document.getElementById("address").value = patient.address || "";
+                document.getElementById("bloodGroup").value = patient.bloodGroup || "";
+
+
+                document.getElementById("submitButton").innerText = "Update Patient";
+
+                document.getElementById("message").innerText =
+                    "Editing Patient ID: " + id;
+
+                window.scrollTo(0, 0);
+
+            } catch (error) {
+
+                alert(error.message);
+
+            }
+
+        }
+
+
+
+        // DELETE PATIENT
+
+        async function deletePatient(id) {
+
+            if (!confirm("Are you sure you want to delete this patient?")) {
+                return;
+            }
+
+            try {
+
+                const response = await fetch(`/api/patients/${id}`, {
+
+                    method: "DELETE"
+
+                });
+
+                if (!response.ok) {
+                    throw new Error("Unable to delete patient");
+                }
+
+                alert("Patient deleted successfully!");
+
+                loadPatients();
+
+            } catch (error) {
+
+                alert(error.message);
+
+            }
+
+        }
+
+
+
+        // RESET FORM
+
+        function resetForm() {
+
+            editingPatientId = null;
+
+            document.getElementById("patientForm").reset();
+
+            document.getElementById("submitButton").innerText = "Add Patient";
+
+        }
+
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,181 @@
+
+<div class="user-container">
+
+  <div class="page-heading">
+    <h2>User Management</h2>
+    <p>Add, view and manage hospital system users</p>
+  </div>
+
+  <!-- User Form -->
+  <div class="user-card">
+
+    <h3>{{ isEditing ? 'Edit User' : 'Add New User' }}</h3>
+
+    <form (ngSubmit)="saveUser()">
+
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label>Full Name</label>
+          <input
+            type="text"
+            name="fullName"
+            [(ngModel)]="user.fullName"
+            placeholder="Enter full name"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label>Username</label>
+          <input
+            type="text"
+            name="username"
+            [(ngModel)]="user.username"
+            placeholder="Enter username"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label>Email Address</label>
+          <input
+            type="email"
+            name="email"
+            [(ngModel)]="user.email"
+            placeholder="Enter email address"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label>Password {{ isEditing ? '(Leave blank to keep current password)' : '' }}</label>
+          <input
+            type="password"
+            name="password"
+            [(ngModel)]="user.password"
+            placeholder="Enter password"
+            [required]="!isEditing">
+        </div>
+
+        <div class="form-group">
+          <label>User Role</label>
+          <select
+            name="role"
+            [(ngModel)]="user.role"
+            required>
+
+            <option value="">Select Role</option>
+            <option value="Admin">Admin</option>
+            <option value="Doctor">Doctor</option>
+            <option value="Receptionist">Receptionist</option>
+            <option value="Pharmacist">Pharmacist</option>
+            <option value="Lab Staff">Lab Staff</option>
+            <option value="Patient">Patient</option>
+
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Status</label>
+          <select
+            name="status"
+            [(ngModel)]="user.status">
+
+            <option value="Active">Active</option>
+            <option value="Inactive">Inactive</option>
+
+          </select>
+        </div>
+
+      </div>
+
+      <div class="form-buttons">
+
+        <button type="submit" class="save-btn">
+          {{ isEditing ? 'Update User' : 'Add User' }}
+        </button>
+
+        <button
+          type="button"
+          class="reset-btn"
+          (click)="resetForm()">
+          Clear
+        </button>
+
+      </div>
+
+    </form>
+
+    <p *ngIf="message"
+       [class.success-message]="messageType === 'success'"
+       [class.error-message]="messageType === 'error'">
+      {{ message }}
+    </p>
+
+  </div>
+
+  <!-- Users Table -->
+  <div class="user-card">
+
+    <h3>Registered Users</h3>
+
+    <div class="table-wrapper">
+
+      <table>
+
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Full Name</th>
+            <th>Username</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let item of users">
+
+            <td>{{ item.userId }}</td>
+            <td>{{ item.fullName }}</td>
+            <td>{{ item.username }}</td>
+            <td>{{ item.email }}</td>
+            <td>{{ item.role }}</td>
+            <td>{{ item.status }}</td>
+
+            <td class="action-buttons">
+
+              <button
+                class="edit-btn"
+                type="button"
+                (click)="editUser(item)">
+                Edit
+              </button>
+
+              <button
+                class="delete-btn"
+                type="button"
+                (click)="deleteUser(item.userId!)">
+                Delete
+              </button>
+
+            </td>
+
+          </tr>
+
+          <tr *ngIf="users.length === 0">
+            <td colspan="7" class="no-data">
+              No users found.
+            </td>
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+</div>

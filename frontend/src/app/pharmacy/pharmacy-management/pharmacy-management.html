@@ -1,0 +1,185 @@
+
+<div class="pharmacy-container">
+
+  <div class="page-heading">
+    <h2>Pharmacy Management</h2>
+    <p>Manage medicines, stock quantity and expiry dates</p>
+  </div>
+
+  <!-- Medicine Form -->
+  <div class="pharmacy-card">
+
+    <h3>
+      {{ isEditMode ? 'Edit Medicine' : 'Add New Medicine' }}
+    </h3>
+
+    <form (ngSubmit)="saveMedicine()">
+
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label>Medicine Name</label>
+          <input
+            type="text"
+            name="medicineName"
+            [(ngModel)]="medicine.medicineName"
+            placeholder="Enter medicine name"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label>Medicine Type</label>
+          <select
+            name="medicineType"
+            [(ngModel)]="medicine.medicineType"
+            required>
+            <option value="">Select Type</option>
+            <option value="Tablet">Tablet</option>
+            <option value="Syrup">Syrup</option>
+            <option value="Injection">Injection</option>
+            <option value="Capsule">Capsule</option>
+            <option value="Ointment">Ointment</option>
+            <option value="Drops">Drops</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Manufacturer</label>
+          <input
+            type="text"
+            name="manufacturer"
+            [(ngModel)]="medicine.manufacturer"
+            placeholder="Enter manufacturer"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label>Stock Quantity</label>
+          <input
+            type="number"
+            name="stockQuantity"
+            [(ngModel)]="medicine.stockQuantity"
+            min="0"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label>Price (₹)</label>
+          <input
+            type="number"
+            name="price"
+            [(ngModel)]="medicine.price"
+            min="0"
+            step="0.01"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label>Expiry Date</label>
+          <input
+            type="date"
+            name="expiryDate"
+            [(ngModel)]="medicine.expiryDate"
+            required>
+        </div>
+
+      </div>
+
+      <div class="form-actions">
+
+        <button type="submit" class="save-btn" *ngIf="!isEditMode">
+          Add Medicine
+        </button>
+
+        <button type="submit" class="save-btn" *ngIf="isEditMode">
+          Update Medicine
+        </button>
+
+        <button
+          type="button"
+          class="cancel-btn"
+          *ngIf="isEditMode"
+          (click)="cancelEdit()">
+          Cancel
+        </button>
+
+      </div>
+
+    </form>
+
+    <div
+      *ngIf="message"
+      class="message"
+      [ngClass]="messageType">
+      {{ message }}
+    </div>
+
+  </div>
+
+  <!-- Medicine List -->
+  <div class="pharmacy-card">
+
+    <h3>Medicine Inventory</h3>
+
+    <div class="table-container">
+
+      <table>
+
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Medicine Name</th>
+            <th>Type</th>
+            <th>Manufacturer</th>
+            <th>Stock</th>
+            <th>Price</th>
+            <th>Expiry Date</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let m of medicines">
+
+            <td>{{ m.medicineId }}</td>
+            <td>{{ m.medicineName }}</td>
+            <td>{{ m.medicineType }}</td>
+            <td>{{ m.manufacturer }}</td>
+            <td>{{ m.stockQuantity }}</td>
+            <td>₹{{ m.price }}</td>
+            <td>{{ m.expiryDate }}</td>
+
+            <td class="action-buttons">
+
+              <button
+                class="edit-btn"
+                (click)="editMedicine(m)">
+                Edit
+              </button>
+
+              <button
+                class="delete-btn"
+                (click)="deleteMedicine(m.medicineId!)">
+                Delete
+              </button>
+
+            </td>
+
+          </tr>
+
+          <tr *ngIf="medicines.length === 0">
+            <td colspan="8" class="empty-message">
+              No medicines available.
+            </td>
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+</div>

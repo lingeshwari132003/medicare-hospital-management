@@ -1,0 +1,174 @@
+
+@if (!isLoggedIn) {
+
+  <app-login (loginSuccess)="handleLoginSuccess()"></app-login>
+
+} @else {
+
+<div class="dashboard">
+
+  <aside class="sidebar">
+    <h2>🏥 MediCare</h2>
+
+    <nav>
+      <a [class.active]="!showPatients && !showDoctors && !showAppointments && !showBilling && !showPharmacy && !showLaboratory && !showMedicalRecords && !showUsers"
+         (click)="openDashboard()">Dashboard</a>
+
+      <a [class.active]="showPatients"
+         (click)="openPatients()">Patients</a>
+
+      <a [class.active]="showDoctors"
+         (click)="openDoctors()">Doctors</a>
+
+      <a [class.active]="showAppointments"
+         (click)="openAppointments()">Appointments</a>
+
+      <a [class.active]="showBilling"
+         (click)="openBilling()">Billing</a>
+
+      <a [class.active]="showPharmacy"
+         (click)="openPharmacy()">Pharmacy</a>
+
+      <a [class.active]="showLaboratory"
+         (click)="openLaboratory()">Laboratory</a>
+
+      <a [class.active]="showMedicalRecords"
+         (click)="openMedicalRecords()">Medical Records</a>
+
+      @if (role === 'Admin') {
+        <a [class.active]="showUsers"
+           (click)="openUsers()">User Management</a>
+      }
+    </nav>
+
+    <div class="sidebar-footer">
+      <a>Settings</a>
+      <a (click)="logout()">Logout</a>
+    </div>
+  </aside>
+
+  <main class="main-content">
+
+    <header class="topbar">
+      <div>
+        <h1>Hospital Dashboard</h1>
+        <p>Welcome to MediCare Hospital Management System</p>
+      </div>
+
+      <div class="admin">
+        {{ username }} ({{ role }})
+      </div>
+    </header>
+
+    @if (showPatients) {
+      <app-patient-management></app-patient-management>
+    }
+    @else if (showDoctors) {
+      <app-doctor-management></app-doctor-management>
+    }
+    @else if (showAppointments) {
+      <app-appointment-management></app-appointment-management>
+    }
+    @else if (showBilling) {
+      <app-billing-management></app-billing-management>
+    }
+    @else if (showPharmacy) {
+      <app-pharmacy-management></app-pharmacy-management>
+    }
+    @else if (showLaboratory) {
+      <app-laboratory-management></app-laboratory-management>
+    }
+    @else if (showMedicalRecords) {
+      <app-medical-record-management></app-medical-record-management>
+    }
+    @else if (showUsers && role === 'Admin') {
+      <app-user-management></app-user-management>
+    }
+    @else {
+
+      <section class="stats">
+        <div class="stat-card">
+          <span>Total Patients</span>
+          <h2>1,250</h2>
+          <p>Registered patients</p>
+        </div>
+
+        <div class="stat-card">
+          <span>Total Doctors</span>
+          <h2>48</h2>
+          <p>Available doctors</p>
+        </div>
+
+        <div class="stat-card">
+          <span>Appointments</span>
+          <h2>86</h2>
+          <p>Today's appointments</p>
+        </div>
+
+        <div class="stat-card">
+          <span>Revenue</span>
+          <h2>₹85,400</h2>
+          <p>This month's revenue</p>
+        </div>
+      </section>
+
+      <section class="welcome-card">
+        <h2>Welcome to MediCare Hospital</h2>
+        <p>Manage patients, doctors, appointments and hospital services in one place.</p>
+      </section>
+
+      <section class="content-card">
+        <h2>Hospital Management Modules</h2>
+
+        <div class="module-grid">
+
+          <div class="module" (click)="openDoctors()">
+            👨‍⚕️
+            <h3>Doctors</h3>
+          </div>
+
+          <div class="module" (click)="openPatients()">
+            🧑‍🤝‍🧑
+            <h3>Patients</h3>
+          </div>
+
+          <div class="module" (click)="openAppointments()">
+            📅
+            <h3>Appointments</h3>
+          </div>
+
+          <div class="module" (click)="openBilling()">
+            💳
+            <h3>Billing</h3>
+          </div>
+
+          <div class="module" (click)="openPharmacy()">
+            💊
+            <h3>Pharmacy</h3>
+          </div>
+
+          <div class="module" (click)="openLaboratory()">
+            🧪
+            <h3>Laboratory</h3>
+          </div>
+
+          <div class="module" (click)="openMedicalRecords()">
+            📋
+            <h3>Medical Records</h3>
+          </div>
+
+          @if (role === 'Admin') {
+            <div class="module" (click)="openUsers()">
+              👥
+              <h3>User Management</h3>
+            </div>
+          }
+
+        </div>
+      </section>
+    }
+
+  </main>
+</div>
+
+}

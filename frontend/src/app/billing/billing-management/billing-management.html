@@ -1,0 +1,222 @@
+
+<div class="billing-container">
+
+  <div class="page-heading">
+    <h2>Billing Management</h2>
+    <p>Create and manage patient bills</p>
+  </div>
+
+  <!-- Billing Form -->
+  <div class="billing-card">
+
+    <h3>{{ isEditMode ? 'Edit Bill' : 'Generate New Bill' }}</h3>
+
+    <form (ngSubmit)="saveBilling()">
+
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label>Select Patient</label>
+          <select
+            name="patientId"
+            [(ngModel)]="billing.patient.patientId"
+            required>
+
+            <option [ngValue]="0" disabled>Select Patient</option>
+
+            <option *ngFor="let p of patients"
+                    [ngValue]="p.patientId">
+              {{ p.firstName }} {{ p.lastName }}
+              (ID: {{ p.patientId }})
+            </option>
+
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Billing Date</label>
+          <input
+            type="date"
+            name="billingDate"
+            [(ngModel)]="billing.billingDate"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label>Consultation Fee (₹)</label>
+          <input
+            type="number"
+            name="consultationFee"
+            [(ngModel)]="billing.consultationFee"
+            (input)="calculateTotal()"
+            min="0"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label>Medicine Charges (₹)</label>
+          <input
+            type="number"
+            name="medicineCharges"
+            [(ngModel)]="billing.medicineCharges"
+            (input)="calculateTotal()"
+            min="0"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label>Laboratory Charges (₹)</label>
+          <input
+            type="number"
+            name="laboratoryCharges"
+            [(ngModel)]="billing.laboratoryCharges"
+            (input)="calculateTotal()"
+            min="0"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label>Payment Status</label>
+          <select
+            name="paymentStatus"
+            [(ngModel)]="billing.paymentStatus">
+
+            <option value="PENDING">Pending</option>
+            <option value="PAID">Paid</option>
+
+          </select>
+        </div>
+
+        <div class="form-group full-width">
+          <label>Total Amount (₹)</label>
+          <input
+            type="number"
+            name="totalAmount"
+            [(ngModel)]="billing.totalAmount"
+            readonly>
+        </div>
+
+      </div>
+
+      <div class="form-actions">
+
+        <button
+          *ngIf="!isEditMode"
+          type="submit"
+          class="save-btn">
+          Generate Bill
+        </button>
+
+        <button
+          *ngIf="isEditMode"
+          type="submit"
+          class="save-btn">
+          Update Bill
+        </button>
+
+        <button
+          *ngIf="isEditMode"
+          type="button"
+          class="cancel-btn"
+          (click)="cancelEdit()">
+          Cancel
+        </button>
+
+      </div>
+
+    </form>
+
+    <p *ngIf="message"
+       class="message"
+       [class.success-message]="messageType === 'success'"
+       [class.error-message]="messageType === 'error'">
+      {{ message }}
+    </p>
+
+  </div>
+
+  <!-- Billing List -->
+  <div class="billing-card">
+
+    <h3>Billing List</h3>
+
+    <div class="table-container">
+
+      <table>
+
+        <thead>
+          <tr>
+            <th>Bill ID</th>
+            <th>Patient</th>
+            <th>Date</th>
+            <th>Consultation</th>
+            <th>Medicine</th>
+            <th>Laboratory</th>
+            <th>Total</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let b of billings">
+
+            <td>{{ b.billingId }}</td>
+
+            <td>
+              {{ b.patient.firstName }}
+              {{ b.patient.lastName }}
+            </td>
+
+            <td>{{ b.billingDate }}</td>
+
+            <td>₹{{ b.consultationFee }}</td>
+
+            <td>₹{{ b.medicineCharges }}</td>
+
+            <td>₹{{ b.laboratoryCharges }}</td>
+
+            <td>₹{{ b.totalAmount }}</td>
+
+            <td>
+              <span
+                [class.paid-status]="b.paymentStatus === 'PAID'"
+                [class.pending-status]="b.paymentStatus === 'PENDING'">
+                {{ b.paymentStatus }}
+              </span>
+            </td>
+
+            <td>
+              <button
+                type="button"
+                class="edit-btn"
+                (click)="editBilling(b)">
+                Edit
+              </button>
+
+              <button
+                type="button"
+                class="delete-btn"
+                (click)="deleteBilling(b.billingId!)">
+                Delete
+              </button>
+            </td>
+
+          </tr>
+
+          <tr *ngIf="billings.length === 0">
+            <td colspan="9" class="empty-message">
+              No billing records found.
+            </td>
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+</div>
