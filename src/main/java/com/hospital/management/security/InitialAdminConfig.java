@@ -32,24 +32,21 @@ public class InitialAdminConfig {
             if (adminUsername.isBlank()
                     || adminEmail.isBlank()
                     || adminPassword.isBlank()) {
-
-                System.out.println(
-                    "Initial Admin not configured. Skipping Admin creation."
-                );
+                System.out.println("Admin configuration missing.");
                 return;
             }
 
-            if (userRepository.existsByUsername(adminUsername)
-                    || userRepository.existsByEmail(adminEmail)) {
+            if (userRepository.existsByUsername(adminUsername)) {
+                System.out.println("Admin account already exists. No password reset.");
+                return;
+            }
 
-                System.out.println(
-                    "Admin username or email already exists. Skipping creation."
-                );
+            if (userRepository.existsByEmail(adminEmail)) {
+                System.out.println("Admin email already exists.");
                 return;
             }
 
             SystemUser admin = new SystemUser();
-
             admin.setFullName("MediCare Administrator");
             admin.setUsername(adminUsername);
             admin.setEmail(adminEmail);
@@ -59,9 +56,7 @@ public class InitialAdminConfig {
 
             userRepository.save(admin);
 
-            System.out.println(
-                "Initial Admin account created successfully!"
-            );
+            System.out.println("Initial Admin account created successfully!");
         };
     }
 }

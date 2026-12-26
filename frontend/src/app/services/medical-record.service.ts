@@ -1,3 +1,4 @@
+
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
@@ -44,6 +45,9 @@ export class MedicalRecordService {
 
   // Delete medical record
   deleteRecord(id: number): Observable<string> {
-    return this.http.delete(`${this.apiUrl}/${id}`, { responseType: 'text' });
+    return this.http.delete(
+      `${this.apiUrl}/${id}`,
+      { responseType: 'text' }
+    );
   }
 }

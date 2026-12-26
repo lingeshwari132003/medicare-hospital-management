@@ -47,11 +47,10 @@ export class BillingService {
     });
   }
 
-updateBilling(id: number, billing: Billing): Observable<Billing> {
-  return this.http.put<Billing>(
-    `${this.apiUrl}/${id}`,
-    billing
-  );
-}
-
+  updateBilling(id: number, billing: Billing): Observable<Billing> {
+    return this.http.put<Billing>(
+      `${this.apiUrl}/${id}`,
+      billing
+    );
+  }
 }
