@@ -22,10 +22,30 @@ pipeline {
             }
         }
 
-        stage('Build Completed') {
+        stage('Deploy MediCare') {
             steps {
-                echo 'MediCare Docker images built successfully!'
+                withCredentials([file(credentialsId: 'medicare-env', variable: 'ENV_FILE')]) {
+                    script {
+                        try {
+                            bat 'copy /Y "%ENV_FILE%" ".env"'
+                            bat 'docker compose up -d'
+                            bat 'docker compose ps'
+                        } finally {
+                            bat 'if exist .env del /F /Q .env'
+                        }
+                    }
+                }
             }
+        }
+    }
+
+    post {
+        success {
+            echo 'MediCare CI/CD Pipeline Completed Successfully!'
+        }
+
+        failure {
+            echo 'MediCare CI/CD Pipeline Failed!'
         }
     }
 }
