@@ -4,6 +4,7 @@ pipeline {
 
     environment {
         DOCKER_HOST = 'tcp://localhost:2375'
+        COMPOSE_PROJECT_NAME = 'hospital-management'
     }
 
     stages {
